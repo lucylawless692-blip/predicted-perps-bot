@@ -211,7 +211,7 @@ function applyGrossCap(fracs) {
 
 /** Quantity floored to 6 decimals, as the decimal string an order takes. */
 function floorQty(qty) {
-  return (Math.floor(qty * 1e6 + 1e-9) / 1e6).toFixed(6);
+  return (Math.floor(qty * 1e4 + 1e-9) / 1e4).toFixed(4); // venue qty step is 0.0001 (ETH-PERP refused finer)
 }
 
 /**
