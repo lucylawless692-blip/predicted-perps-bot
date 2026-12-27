@@ -1,0 +1,3 @@
+# Live bot runtime state (order counter, peak equity) — never commit.
+bot-state.json
+node/bot-state.json
