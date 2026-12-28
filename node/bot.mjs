@@ -210,8 +210,11 @@ function applyGrossCap(fracs) {
 // --- order planning and execution --------------------------------------------
 
 /** Quantity floored to 6 decimals, as the decimal string an order takes. */
-function floorQty(qty) {
-  return (Math.floor(qty * 1e4 + 1e-9) / 1e4).toFixed(4); // venue qty step is 0.0001 (ETH-PERP refused finer)
+const QTY_STEP = { 'SOL-PERP.HYPERLIQUID': 0.01 }; // venue steps: SOL 0.01, ETH 0.0001
+function floorQty(qty, symbol) {
+  const step = QTY_STEP[symbol] ?? 0.0001;
+  const decimals = Math.round(-Math.log10(step));
+  return (Math.floor(qty / step + 1e-9) * step).toFixed(decimals);
 }
 
 /**
@@ -245,7 +248,7 @@ function planOrder({ symbol, price, equity, currentQty, currentQtyText, targetFr
   } else if (side === 'buy' && opening) {
     order.notional = Math.abs(orderNotional).toFixed(2);
   } else {
-    order.qty = floorQty(Math.abs(orderNotional) / price);
+    order.qty = floorQty(Math.abs(orderNotional) / price, symbol);
     if (!(Number(order.qty) > 0)) return null;
   }
   return { order, orderNotional, flipping };
